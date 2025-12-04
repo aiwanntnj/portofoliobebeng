@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Portofolio — Bambang Saktiawan | Teknik Informatika UI/UX</title>
+
+    <!-- Font + Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      integrity="sha512-..."
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="port.css" />
+
+    <style>
+      /* ===== Variables (glass: clean) ===== */
+      :root {
+        --bg-1: #0f1724;
+        --bg-2: #0b1020;
+        --muted: #cfd8e3;
+        --accent: #6b46ff; /* violet */
+        --glass: rgba(255, 255, 255, 0.06);
+        --glass-strong: rgba(255, 255, 255, 0.1);
+        --card-border: rgba(255, 255, 255, 0.08);
+        --shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+        --glass-blur: 10px;
+        --radius: 14px;
+        --maxw: 1200px;
+      }
+
+      .light-mode {
+        --bg-1: #f7f8fb;
+        --bg-2: #eef2fb;
+        --muted: #222;
+        --accent: #5d00ff;
+        --glass: rgba(255, 255, 255, 0.6);
+        --glass-strong: rgba(255, 255, 255, 0.8);
+        --card-border: rgba(0, 0, 0, 0.06);
+        --shadow: 0 8px 30px rgba(12, 12, 30, 0.06);
+        --glass-blur: 6px;
+      }
+
+      /* ===== Reset ===== */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto,
+          "Helvetica Neue", Arial;
+        background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+        color: var(--muted);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        min-height: 100vh;
+        line-height: 1.5;
+        overflow-x: hidden;
+        transition: background 0.35s, color 0.35s;
+      }
+      .container {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      /* ===== Header / Nav ===== */
+      header {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 16px;
+        margin: 0 auto;
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        width: calc(100% - 48px);
+        max-width: var(--maxw);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.01)
+        );
+        backdrop-filter: blur(8px);
+        border-radius: 14px;
+        padding: 0.6rem 1rem;
+        border: 1px solid var(--card-border);
+        box-shadow: var(--shadow);
+      }
+      header h1 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      nav ul {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+        list-style: none;
+      }
+      nav a {
+        display: inline-block;
+        padding: 0.55rem 0.75rem;
+        border-radius: 999px;
+        text-decoration: none;
+        color: var(--muted);
+        font-weight: 500;
+        font-size: 0.92rem;
+        opacity: 0.95;
+        transition: all 0.25s;
+      }
+      nav a:hover {
+        transform: translateY(-3px);
+        color: var(--accent);
+      }
+      nav a.active {
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.04),
+          rgba(255, 255, 255, 0.02)
+        );
+        color: var(--accent);
+        box-shadow: 0 6px 20px rgba(107, 70, 255, 0.08);
+        border: 1px solid rgba(107, 70, 255, 0.12);
+      }
+      #theme-toggle {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        font-size: 1.05rem;
+        cursor: pointer;
+        padding: 0.35rem 0.5rem;
+        border-radius: 8px;
+      }
+
+      /* ===== Hero ===== */
+      #hero {
+        padding: 10rem 0 6rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-inner {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 1rem;
+      }
+      .tag {
+        display: inline-block;
+        background: linear-gradient(
+          90deg,
+          rgba(107, 70, 255, 0.12),
+          rgba(107, 70, 255, 0.06)
+        );
+        color: var(--accent);
+        padding: 0.35rem 0.7rem;
+        border-radius: 999px;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(107, 70, 255, 0.08);
+      }
+      #hero h2 {
+        font-size: 2.25rem;
+        margin: 1rem 0;
+        color: var(--muted);
+      }
+      #hero p {
+        opacity: 0.85;
+        margin-bottom: 1.25rem;
+      }
+      .cta {
+        display: inline-block;
+        padding: 0.8rem 1.25rem;
+        border-radius: 10px;
+        background: linear-gradient(90deg, var(--accent), #6f3bff);
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        box-shadow: 0 12px 36px rgba(107, 70, 255, 0.18),
+          0 2px 6px rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s;
+      }
+      .cta:hover {
+        transform: translateY(-6px) scale(1.02);
+      }
+
+      /* small decorative circles */
+      .dot {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.08;
+        filter: blur(18px);
+        pointer-events: none;
+      }
+      .dot.one {
+        width: 420px;
+        height: 420px;
+        right: -120px;
+        top: -60px;
+        background: linear-gradient(90deg, var(--accent), #4b6cff);
+      }
+      .dot.two {
+        width: 260px;
+        height: 260px;
+        left: -80px;
+        bottom: 20px;
+        background: linear-gradient(90deg, #00d4ff, #4b6cff);
+      }
+
+      /* ===== Card Grid (glass) ===== */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.4rem;
+        margin-top: 2.2rem;
+      }
+      .card {
+        background: var(--glass);
+        border-radius: var(--radius);
+        border: 1px solid var(--card-border);
+        padding: 0;
+        overflow: hidden;
+        backdrop-filter: blur(var(--glass-blur));
+        -webkit-backdrop-filter: blur(var(--glass-blur));
+        box-shadow: var(--shadow);
+        transform: translateY(18px);
+        opacity: 0;
+        animation: fadeInUp 0.7s ease forwards;
+      }
+      .card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        display: block;
+      }
+      .card-content {
+        padding: 1rem;
+      }
+      .card h3 {
+        color: var(--accent);
+        margin-bottom: 0.4rem;
+      }
+      .card p {
+        font-size: 0.95rem;
+        color: var(--muted);
+        opacity: 0.9;
+      }
+      .card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 30px 60px rgba(5, 10, 30, 0.5);
+      }
+      @keyframes fadeInUp {
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        from {
+          transform: translateY(18px);
+          opacity: 0;
+        }
+      }
+      /* ===== About (profile + flip) ===== */
+      #about {
+        padding: 6rem 0;
+      }
+      .profile-section {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 1.4rem;
+      }
+      .profile-img {
+        width: 150px;
+        height: 150px;
+        border-radius: 24px;
+        object-fit: cover;
+        border: 2px solid rgba(255, 255, 255, 0.06);
+        box-shadow: 0 12px 30px rgba(2, 6, 23, 0.6);
+        transition: transform 0.35s;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+      }
+      .profile-img:hover {
+        transform: scale(1.06) rotate(-1.5deg);
+        width: 180px;
+        border-radius: 12px;
+        margin-left: 100px; /* geser ke kiri */
+      }
+      .bio {
+        text-align: justify;
+        line-height: 1.7;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 1.2s ease forwards;
+        animation-delay: 0.3s;
+        max-width: 700px; /* biar teks tidak terlalu panjang */
+        margin-left: 10px; /* geser ke kiri */
+      }
+
+      /* Animasi */
+
+
+
+      /* ===== Skills / Projects / Contact simple styling ===== */
+
+      /* ===== Footer ===== */
+      footer {
+        padding: 2rem 0;
+        text-align: center;
+        color: var(--muted);
+        opacity: 0.9;
+      }
+
+      /* ===== Responsive ===== */
+      @media (max-width: 900px) {
+        header {
+          width: calc(100% - 28px);
+          padding: 0.5rem;
+        }
+        #hero h2 {
+          font-size: 1.5rem;
+        }
+        .flip-card {
+          width: 260px;
+          height: 170px;
+        }
+        .card img {
+          height: 130px;
+        }
+      }
+      @media (max-width: 560px) {
+        nav ul {
+          display: none;
+        } /* mobile: condensed nav -> we can improve with a toggle if needed */
+        header {
+          justify-content: space-between;
+        }
+        .container {
+          padding: 1rem;
+        }
+      }
+      /* ==== Wrapper Draggable ==== */
+/* ==== Wrapper Lanyard FIX DI KANAN ATAS ==== */
+.lanyard-container {
+  position: fixed;
+  top: 20px;         /* posisi semula di sudut kanan atas */
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+   pointer-events: none;
+  animation: floatAll 3.5s ease-in-out infinite;
+}
+
+@keyframes floatAll {
+  0%, 100% {
+    transform: translateY(12px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+
+.hidden {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  transition: all 0.35s ease;
+}
+
+.show {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  transition: all 0.35s ease;
+}
+
+
+.lanyard-line {
+  width: 6px;
+  height: 130px;
+  background: repeating-linear-gradient(
+      45deg,
+      #1f1f1f,
+      #1f1f1f 10px,
+      #555 10px,
+      #555 20px
+  );
+  border-radius: 10px;
+}
+
+
+
+/* ==== ID CARD ==== */
+.lanyard-id {
+  margin-top: -5px; /* biar nempel tali */
+  pointer-events: auto; /* card bisa dihover/flip */
+}
+
+
+/* ==== Lanyard / Tali Lebar Menyilang ==== */
+.lanyard-strap {
+  width: 12px;
+  height: 100px;
+  background: linear-gradient(135deg, #0044aa, #007bff);
+  margin: 0 auto;
+  border-radius: 6px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.4);
+  animation: sway 3s ease-in-out infinite;
+}
+
+/* ==== ID Card ==== */
+.card-img {
+  width: 210px;
+  height: 340px;
+  border-radius: 10px;
+  display: block;
+}
+
+/* Gambar belakang dibalik */
+.blkg.png {
+  transform: scaleX(-1);
+}
+
+/* ==== Flip behavior ==== */
+.flip-card {
+  width: 210px;
+  height: 340px;
+  perspective: 1000px;
+  transform-origin: top center;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* ==== Animasi Melayang ==== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ==== Animasi Goyang Lanyard ==== */
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+#toggle-idcard {
+  transition: all 0.3s ease;
+  transform: translateZ(0);
+}
+
+/* Hover effect */
+#toggle-idcard:hover {
+  transform: scale(1.08) translateZ(0);
+  box-shadow: 0 0 18px var(--accent);
+  filter: brightness(1.15);
+}
+
+/* Click effect */
+#toggle-idcard:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+    justify-items: center;
+    margin-top: 1rem;
+  }
+
+  .skill {
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+  }
+
+  .skill i {
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+
+  .skill strong {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 1.1rem;
+  }
+
+  .skill div {
+    opacity: 0.85;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  /* Animasi hover */
+  .skill:hover {
+    transform: translateY(-5px);
+  }
+
+  .skill:hover i {
+    color: #2196f3; /* ikon berubah warna saat hover */
+    transform: scale(1.2);
+  }
+
+  /* ===== PROJECTS ===== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* Card proyek */
+.project {
+  width: 80%;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  overflow: hidden;
+  padding: 0.5rem;
+  text-align: center;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeUp 0.6s forwards;
+}
+
+/* Animasi delay untuk tiap card */
+.project:nth-child(1) { animation-delay: 0.1s; }
+.project:nth-child(2) { animation-delay: 0.3s; }
+.project:nth-child(3) { animation-delay: 0.5s; }
+
+/* Hover efek */
+.project:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Gambar proyek */
+.project img {
+  width: 100%;
+  border-radius: 1rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  transition: transform 0.5s ease;
+}
+.project:hover img {
+  transform: scale(1.05);
+}
+
+/* Judul proyek */
+.project strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1.1rem;
+}
+
+/* Deskripsi proyek */
+.project p {
+  opacity: 0.9;
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+  /* ===== Animasi Muncul ===== */
+@keyframes fadeUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Bounce animation for comments toggle */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Bambang Saktiawan</h1>
+      <nav aria-label="Main navigation">
+        <ul id="nav-list">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#Sertifikat & Galery" class="nav-link">Sertifikat & Galery</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div style="display: flex; gap: 0.6rem; align-items: center">
+        <button id="theme-toggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+      </div>
+    </header>
+ <div class="lanyard-container" style="top: 0px;">
+  <div class="lanyard-strap"></div>
+  
+
+  <div class="flip-card lanyard-id">
+    <div class="flip-inner">
+      <div class="flip-front">
+        <img src="idcard.png" class="card-img" alt="ID Card Depan" />
+      </div>
+      <div class="flip-back">
+        <img src="blkg.png" class="card-img back-img" alt="ID Card Belakang" />
+      </div>
+    </div>
+  </div>
+</div>
+    <main>
+      <!-- HERO -->
+      <section id="hero" aria-labelledby="hero-title">
+        <div class="dot one"></div>
+        <div class="dot two"></div>
+        <div class="container hero-inner">
+          <span class="tag">Portofolio</span>
+          <h2 id="hero-title">
+            Halo — Saya
+            <strong style="color: var(--accent)">Bambang Saktiawan</strong>
+          </h2>
+          <p class="typing" id="typed">
+            UI/UX Designer • Frontend Developer • Desain Grafis
+          </p>
+          <a class="cta" href="#projects">Lihat Proyek</a>
+
+          <!-- Card Grid -->
+          <div class="card-grid" style="margin-top: 2rem">
+            <article class="card" aria-label="UI Design">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/6047/6047946.png"
+                alt="icon"
+                style="
+                  width: 100px;
+                  height: 100px;
+                  display: block;
+                  margin: 20px auto 0;
+                  filter: drop-shadow(0 10px 5px rgba(0, 0, 0, 0.35));
+                "
+              />
+
+              <div class="card-content">
+                <h3>UI Design</h3>
+                <p>
+                  Mendesain antarmuka bersih, konsisten, dan accessible untuk
+                  produk digital.
+                </p>
+              </div>
+            </article>
+
+            <article class="card" aria-label="UX Research">
+              <img
+                src="https://cdn-icons-png.freepik.com/512/12951/12951185.png"
+                alt="icon"
+                style="
+                  width: 100px;
+                  height: 100px;
+                  display: block;
+                  margin: 20px auto 0;
+                  filter: drop-shadow(0 10px 5px rgba(0, 0, 0, 0.35));
+                "
+              />
+              <div class="card-content">
+                <h3>UX Research</h3>
+                <p>
+                  Riset berbasis data: interview, testing, dan prototyping untuk
+                  solusi nyata.
+                </p>
+              </div>
+            </article>
+
+            <article class="card" aria-label="Desain Grafis">
+              <img
+                src="https://www.pngmart.com/files/13/Abstract-Graphic-Design-PNG-Transparent.png"
+                alt="icon"
+                style="
+                  width: 100px;
+                  height: 100px;
+                  display: block;
+                  margin: 20px auto 0;
+                "
+              />
+              <div class="card-content">
+                <h3>Desain Grafis</h3>
+                <p>
+                  Eksplorasi tipografi, komposisi visual, dan elemen grafis
+                  untuk menghasilkan desain yang menarik dan komunikatif.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <button id="toggle-idcard" 
+        style="position: fixed; bottom: 20px; right: 20px; z-index: 99999; padding: 10px 16px; border-radius: 8px; background: var(--accent); color: white; border: none; cursor: pointer;">
+  Hide ID Card
+</button>
+
+
+      <!-- ABOUT -->
+      <section id="about" aria-labelledby="about-title">
+        <div class="container">
+          <h3 id="about-title">Tentang Saya</h3>
+
+          <div class="profile-section">
+            <!-- GANTI nama file jadi pas-foto-3x4.jpg di folder yang sama -->
+            <img
+              src="pas foto 3x4.jpg"
+              alt="Foto Bambang Saktiawan"
+              style="
+                width: 200px;
+                height: 300px;
+                display: block;
+                margin: 0px auto 0;
+                margin-left: 150px; /* geser ke kiri */
+              "
+              class="profile-img"
+              onerror="this.onerror=null;this.src='https://via.placeholder.com/300x300/cccccc/444444?text=No+Image'"
+            />
+            <div class="bio">
+              <p>
+                Lulusan S1 Teknik Informatika Universitas Medan Area dengan
+                keahlian dalam jaringan komputer, UI/UX Desain, web development,
+                dan technical support IT. Memiliki pengalaman organisasi serta
+                pengelolaan tim publikasi dan dokumentasi. Terlibat dalam proyek
+                pengembangan sistem, termasuk sistem penentuan titik ODP untuk
+                ISP dan sistem informasi katalog buku perpustakaan. Berkarakter
+                disiplin, jujur, komunikatif, serta mampu bekerja secara mandiri
+                maupun kolaboratif.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-string"></div>
+
+          
+<!-- Flip card -->
+<div class="flip-card" id="flipCard"
+     style="
+        width: 1200px;
+        height: 100px;
+        margin: 0 auto;
+     ">
+
+
+
+
+</div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section
+        id="skills"
+        aria-labelledby="skills-title"
+        style="padding: 4rem 0"
+      >
+       <div class="container">
+  <h3 id="skills-title">Keahlian Saya</h3>
+  <div class="skills-grid" style="margin-top: 1rem">
+
+    <!-- Figma / UI Design -->
+    <div class="skill">
+      <i class="fa-brands fa-figma" title="Figma" style="font-size: 3.5rem; color: var(--accent)"></i>
+      <strong>UI Design</strong>
+      <div style="opacity: 0.85; margin-top: 0.5rem">
+        Figma, prototyping, design system
+      </div>
+    </div>
+
+    <!-- UX Research -->
+    <div class="skill">
+      <i class="fa-solid fa-magnifying-glass" title="UX Research" style="font-size: 3.5rem; color: var(--accent)"></i>
+      <strong>UX Research</strong>
+      <div style="opacity: 0.85; margin-top: 0.5rem">
+        User testing, surveys, wireframes
+      </div>
+    </div>
+
+    <!-- Python -->
+    <div class="skill">
+      <i class="fa-brands fa-python" title="Python" style="font-size: 3.5rem; color: var(--accent)"></i>
+      <strong>Python</strong>
+      <div style="opacity: 0.85; margin-top: 0.5rem">
+        Data analysis, scripting, automation
+      </div>
+    </div>
+
+    <!-- HTML -->
+    <div class="skill">
+      <i class="fa-brands fa-html5" title="HTML5" style="font-size: 3.5rem; color: var(--accent)"></i>
+      <strong>HTML</strong>
+      <div style="opacity: 0.85; margin-top: 0.5rem">
+        Markup, semantic structure
+      </div>
+    </div>
+
+    <!-- CSS -->
+    <div class="skill">
+      <i class="fa-brands fa-css3-alt" title="CSS3" style="font-size: 3.5rem; color: var(--accent)"></i>
+      <strong>CSS</strong>
+      <div style="opacity: 0.85; margin-top: 0.5rem">
+        Styling, responsive design
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <div class="skill">
+      <i class="fa-brands fa-js-square" title="JavaScript" style="font-size: 3.5rem; color: var(--accent)"></i>
+      <strong>JavaScript</strong>
+      <div style="opacity: 0.85; margin-top: 0.5rem">
+        DOM, ES6+, interactivity
+      </div>
+    </div>
+
+    <!-- MySQL -->
+    <div class="skill">
+      <i class="fa-solid fa-database" title="MySQL" style="font-size: 3.5rem; color: var(--accent)"></i>
+      <strong>MySQL</strong>
+      <div style="opacity: 0.85; margin-top: 0.5rem">
+        Databases, queries, optimization
+      </div>
+    </div>
+
+    <!-- Visual Studio Code -->
+    <div class="skill">
+      <i class="fa-solid fa-code" title="VS Code" style="font-size: 3.5rem; color: var(--accent)"></i>
+      <strong>VS Code</strong>
+      <div style="opacity: 0.85; margin-top: 0.5rem">
+        Code editing, debugging
+      </div>
+    </div>
+
+    <!-- Microsoft Excel -->
+    <div class="skill">
+      <i class="fa-solid fa-file-excel" title="Excel" style="font-size: 3.5rem; color: var(--accent)"></i>
+      <strong>Excel</strong>
+      <div style="opacity: 0.85; margin-top: 0.5rem">
+        Formulas, data analysis
+      </div>
+    </div>
+
+    <!-- Microsoft Word -->
+    <div class="skill">
+      <i class="fa-solid fa-file-word" title="Word" style="font-size: 3.5rem; color: var(--accent)"></i>
+      <strong>Word</strong>
+      <div style="opacity: 0.85; margin-top: 0.5rem">
+        Document creation, formatting
+      </div>
+    </div>
+
+    <!-- Microsoft PowerPoint -->
+    <div class="skill">
+      <i class="fa-solid fa-file-powerpoint" title="PowerPoint" title="Microsoft PowerPoint" style="font-size: 3.5rem; color: var(--accent)"></i>
+      <strong>PowerPoint</strong>
+      <div style="opacity: 0.85; margin-top: 0.5rem">
+        Presentations, slides
+      </div>
+    </div>
+
+  </div>
+</div>
+
+      </section>
+
+      <!-- PROJECTS -->
+      <section
+        id="projects"
+        aria-labelledby="projects-title"
+        style="padding: 4rem 0; background: transparent"
+      >
+        <div class="container">
+          <h3 id="projects-title">Proyek</h3>
+          <div
+            class="projects-grid"
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+              gap: 1rem;
+              margin-top: 1rem;
+            "
+          >
+            <div class="project">
+              <img
+                src="1.png"
+                alt="Project 1"
+              />
+              <strong>Desain UI </strong>
+              <p style="margin-top: 0.rem; opacity: 0.9">
+                Design system dan UI katalog buku perpustakaan.
+              </p>
+            </div>
+            <div class="project">
+              <img
+                src="2.png"
+                alt="Project 2"
+              />
+              <strong>Pengembangan Sistem web</strong>
+              <p style="margin-top: 0.4rem; opacity: 0.9">
+                Pengembang sistem informasi buku perpustakaan interaktif dengan testing pengguna.
+              </p>
+            </div>
+             <div class="project">
+              <img
+                src="3.png"
+                alt="Project 3"
+              />
+              <strong>Pembuatan Sistem</strong>
+              <p style="margin-top: 0.4rem; opacity: 0.9">
+                web development untuk penempatan ODP internet dan clustering pelanggan.
+              </p>
+            </div>
+
+            <div class="project">
+              <img
+                src="4.png"
+                alt="Project 3"
+              />
+              <strong>Desain UI/UX Mobile</strong>
+              <p style="margin-top: 0.4rem; opacity: 0.9">
+                Merancang sitem aplikasi berbasis mobile.
+              </p>
+            </div>
+
+             <div class="project">
+              <img
+                src="5.png"
+                alt="Project 3"
+              />
+              <strong>Desain Grafis</strong>
+              <p style="margin-top: 0.4rem; opacity: 0.9">
+                Membuat banner, logo, vektor, spanduk, dll.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+     <!-- Sertifikat & Galery -->
+<section
+  id="Sertifikat & Galery"
+  aria-labelledby="projects-title"
+  style="padding: 4rem 0; background: transparent"
+>
+  <div class="container">
+    <h3 id="projects-title" style="text-align: center; margin-bottom: 2rem;">Sertifikat & Galery</h3>
+    <div class="projects-grid">
+
+      <div class="project cert" onclick="openModal('6.png', 'Sertifikat Partisipasi', 'Roadshow: Membangun Startup semenjak Bangku Kuliah.')">
+        <img src="6.png" alt="Sertifikat 1" />
+        <strong>Sertifikat Partisipasi</strong>
+        <p>
+          Roadshow: Membangun Startup semenjak Bangku Kuliah.
+        </p>
+      </div>
+
+      <div class="project cert" onclick="openModal('7.png', 'Sertifikat Pelatihan', 'Introduction to Cyber Security and Career Awareness Micro Skill Digital Talent Scholarship 2025.')">
+        <img src="7.png" alt="Sertifikat 2" />
+        <strong>Sertifikat Pelatihan</strong>
+        <p>
+          Introduction to Cyber Security and Career Awareness Micro Skill Digital Talent Scholarship 2025.
+        </p>
+      </div>
+
+      <div class="project cert" onclick="openModal('8.png', 'Sertifikat MSIB', 'Sosialisasi Magang & Studi Independen Bersertifikat (MSIB) Angkatan 7 Tahun 2024 Universitas Medan Area pada Tanggal 10 Juni 2024.')">
+        <img src="8.png" alt="Sertifikat 3" />
+        <strong>Sertifikat MSIB</strong>
+        <p>
+          Sosialisasi Magang & Studi Independen Bersertifikat (MSIB) Angkatan 7 Tahun 2024 Universitas Medan Area pada Tanggal 10 Juni 2024.
+        </p>
+      </div>
+
+      <div class="project cert" onclick="openModal('9.jpg', 'Sertifikat Wisudan Terbaik Periode II 2025', 'Program Studi Teknik Informatika Fakultas Teknik Universitas Medan Area.')">
+        <img src="9.jpg" alt="Sertifikat Wisudan" />
+        <strong>Sertifikat Wisudan Terbaik Periode II 2025</strong>
+        <p>
+          Program Studi Teknik Informatika Fakultas Teknik Universitas Medan Area.
+        </p>
+      </div>
+
+      <div class="project cert" onclick="openGalleryModal()">
+        <img src="13.jpg" alt="Galeri Foto" />
+        <strong>Galeri Foto</strong>
+        <p>
+          Koleksi foto pribadi dari galeri.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Modal for enlarged view -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <button id="prev-btn" class="nav-btn" onclick="prevImage()">&#10094;</button>
+    <img id="modal-img" src="" alt="Enlarged Image" />
+    <button id="next-btn" class="nav-btn" onclick="nextImage()">&#10095;</button>
+    <h3 id="modal-title"></h3>
+    <p id="modal-desc"></p>
+  </div>
+</div>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    justify-items: center;
+  }
+
+  .project.cert {
+    background: rgba(255, 255, 255, 0.1); /* Transparansi ringan untuk efek glass */
+    border-radius: 15px;
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border 0.5s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Border semi-transparan untuk glass */
+    backdrop-filter: blur(10px); /* Efek blur untuk glass */
+    -webkit-backdrop-filter: blur(10px); /* Untuk Safari */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); /* Sedikit bayangan untuk depth */
+}
+
+
+  .project.cert img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    transition: transform 0.4s ease, filter 0.4s ease;
+  }
+
+  .project.cert strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  .project.cert p {
+    font-size: 0.95rem;
+    color: #5f5959cc;
+    line-height: 1.4;
+  }
+
+  /* Animasi border saat hover */
+  .project.cert:hover {
+    transform: translateY(-8px) scale(1.02);
+    border: 3px solid #4202b198; /* warna border animasi */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  .project.cert:hover img {
+    transform: scale(1.05);
+    filter: brightness(1.05);
+  }
+
+  /* Modal Styles */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.3s ease;
+  }
+
+  .modal-content {
+    background: var(--glass);
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    margin: 5% auto;
+    padding: 2rem;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    position: relative;
+    animation: slideIn 0.3s ease;
+  }
+
+  .modal-content img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .modal-content h3 {
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .modal-content p {
+    opacity: 0.9;
+    font-size: 1rem;
+  }
+
+  .close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: var(--muted);
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  .close:hover {
+    color: var(--accent);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background 0.3s;
+  }
+
+  .nav-btn:hover {
+    background: rgba(0,0,0,0.8);
+  }
+
+  #prev-btn {
+    left: 10px;
+  }
+
+  #next-btn {
+    right: 10px;
+  }
+</style>
+
+      <!-- CONTACT -->
+      <section
+        id="contact"
+        aria-labelledby="contact-title"
+        style="padding: 4rem 0"
+      >
+       <div class="container">
+  <h3 id="contact-title">Contact</h3>
+  <p style="opacity: 0.9; margin-bottom: 0.8rem">
+     Kirim email atau hubungi melalui:
+  </p>
+  <div
+    style="
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    "
+  >
+    <a
+      href="mailto:bambangsaktiawan1007@gmail.com"
+      class="cta"
+      style="
+        background: transparent;
+        border: 1px solid var(--card-border);
+        color: var(--muted);
+      "
+    >
+      <i class="fa-solid fa-envelope" style="margin-right: 0.5rem;"></i>
+      Email
+    </a>
+    
+    <a
+      href="https://www.linkedin.com/in/bambang-saktiawan-4a9ba62a2/" 
+      target="_blank"
+      class="cta"
+      style="background: linear-gradient(90deg, var(--accent), #6f3bff)"
+    >
+      <i class="fa-brands fa-linkedin" style="margin-right: 0.5rem;"></i>
+      LinkedIn
+    </a>
+    
+    <a
+      href="https://wa.me/+62 823-6118-7976" 
+      target="_blank"
+      class="cta"
+      style="background: #25D366; color: white;"
+    >
+      <i class="fa-brands fa-whatsapp" style="margin-right: 0.5rem;"></i>
+      WhatsApp
+    </a>
+    
+    <a
+      href="https://www.instagram.com/bebengtnj/?hl=en" 
+      target="_blank"
+      class="cta"
+      style="background: #E1306C; color: white;"
+    >
+      <i class="fa-brands fa-instagram" style="margin-right: 0.5rem;"></i>
+      Instagram
+    </a>
+    
+    <a
+      href="https://github.com/aiwanntnj" 
+      target="_blank"
+      class="cta"
+      style="background: #333; color: white;"
+    >
+      <i class="fa-brands fa-github" style="margin-right: 0.5rem;"></i>
+      GitHub
+    </a>
+  </div>
+</div>
+
+
+        </div>
+      </section>
+
+      <!-- COMMENTS TOGGLE -->
+      <button id="comments-toggle" style="position: fixed; bottom: 80px; left: 20px; z-index: 1000; background: var(--glass); backdrop-filter: blur(var(--glass-blur)); border: 1px solid var(--card-border); border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.3s; animation: bounce 2s infinite;">
+        <i class="fa-solid fa-comment-dots" style="font-size: 1.5rem; color: var(--accent);"></i>
+      </button>
+
+      <!-- COMMENTS -->
+      <section id="comments" style="position: fixed; bottom: 130px; left: 20px; width: 300px; max-height: 300px; background: var(--glass); backdrop-filter: blur(var(--glass-blur)); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); z-index: 999; overflow-y: auto; display: none;">
+        <h3 style="text-align: center; margin-bottom: 1rem; font-size: 1.2rem;">Komentar Pengunjung</h3>
+        <form id="comment-form" style="margin-bottom: 1rem;">
+          <div style="margin-bottom: 0.5rem;">
+            <label for="name" style="display: block; margin-bottom: 0.25rem; font-weight: 600; font-size: 0.9rem;">Nama</label>
+            <input type="text" id="name" name="name" required style="width: 100%; padding: 0.5rem; border: 1px solid var(--card-border); border-radius: 4px; background: rgba(255,255,255,0.05); color: var(--muted); font-family: inherit; font-size: 0.9rem; transition: border-color 0.3s;">
+          </div>
+          <div style="margin-bottom: 0.5rem;">
+            <label for="email" style="display: block; margin-bottom: 0.25rem; font-weight: 600; font-size: 0.9rem;">Email</label>
+            <input type="email" id="email" name="email" required style="width: 100%; padding: 0.5rem; border: 1px solid var(--card-border); border-radius: 4px; background: rgba(255,255,255,0.05); color: var(--muted); font-family: inherit; font-size: 0.9rem; transition: border-color 0.3s;">
+          </div>
+          <div style="margin-bottom: 0.75rem;">
+            <label for="message" style="display: block; margin-bottom: 0.25rem; font-weight: 600; font-size: 0.9rem;">Pesan</label>
+            <textarea id="message" name="message" rows="3" required style="width: 100%; padding: 0.5rem; border: 1px solid var(--card-border); border-radius: 4px; background: rgba(255,255,255,0.05); color: var(--muted); font-family: inherit; font-size: 0.9rem; resize: vertical; transition: border-color 0.3s;"></textarea>
+          </div>
+          <button type="submit" style="width: 100%; padding: 0.5rem; border: none; border-radius: 4px; background: linear-gradient(90deg, var(--accent), #6f3bff); color: white; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: transform 0.2s;">Kirim Komentar</button>
+        </form>
+        <div id="comments-list"></div>
+      </section>
+    </main>
+
+    <!-- Audio Player -->
+    <audio id="audio-player" src="music.mp3" loop autoplay style="display: none;"></audio>
+    <button id="music-toggle" style="position: fixed; bottom: 20px; left: 20px; z-index: 99999; padding: 10px 16px; border-radius: 8px; background: var(--accent); color: white; border: none; cursor: pointer; font-size: 1rem; transition: background 0.3s;">
+      <i class="fa-solid fa-play"></i> Play Music
+    </button>
+ 
+
+    <footer>
+      <div class="container">
+        <small
+          >&copy; <span id="year"></span> Bambang Saktiawan — All rights
+          reserved.</small
+        >
+      </div>
+    </footer>
+
+    <!-- ===== Scripts: typing, theme toggle, nav highlight, flip card ===== -->
+    <script>
+      // Year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Simple typing (loop through phrases)
+      (function typing() {
+        const el = document.getElementById("typed");
+        const phrases = [
+          "UI/UX Designer",
+          "Frontend Developer",
+          "Programing",
+          "Problem Solver",
+        ];
+        let p = 0,
+          i = 0,
+          forward = true;
+        function tick() {
+          const full = phrases[p];
+          el.textContent = full.slice(0, i) + (i % 2 ? "" : "");
+          if (forward) {
+            i++;
+            if (i > full.length) {
+              forward = false;
+              setTimeout(tick, 900);
+              return;
+            }
+          } else {
+            i--;
+            if (i < 0) {
+              forward = true;
+              p = (p + 1) % phrases.length;
+              setTimeout(tick, 300);
+              return;
+            }
+          }
+          setTimeout(tick, 80);
+        }
+        tick();
+      })();
+
+      // Theme toggle (persist in localStorage)
+      (function themeToggle() {
+        const btn = document.getElementById("theme-toggle");
+        const icon = btn.querySelector("i");
+        const body = document.body;
+        const key = "pref-theme";
+        const apply = (light) => {
+          if (light)
+            body.classList.add("light-mode"),
+              (icon.className = "fa-solid fa-moon");
+          else
+            body.classList.remove("light-mode"),
+              (icon.className = "fa-solid fa-sun");
+        };
+        const saved = localStorage.getItem(key);
+        apply(saved === "light" ? true : false);
+        btn.addEventListener("click", () => {
+          const isLight = body.classList.toggle("light-mode");
+          apply(isLight);
+          localStorage.setItem(key, isLight ? "light" : "dark");
+        });
+      })();
+
+      // Nav active on scroll using IntersectionObserver
+      (function spyScroll() {
+        const sections = document.querySelectorAll("main section[id]");
+        const navLinks = document.querySelectorAll(".nav-link");
+        const options = {
+          root: null,
+          rootMargin: "-20% 0px -40% 0px",
+          threshold: 0,
+        };
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const id = e.target.id;
+            navLinks.forEach((a) =>
+              a.classList.toggle("active", a.getAttribute("href") === "#" + id)
+            );
+          });
+        }, options);
+        sections.forEach((s) => io.observe(s));
+        // also: click nav closes mobile (if you implement later)
+      })();
+
+      // Flip-card on click / keyboard accessible
+      (function flipCard() {
+        const flipCard = document.getElementById("flipCard");
+        if (!flipCard) return;
+        flipCard.addEventListener("click", () =>
+          flipCard.classList.toggle("is-flipped")
+        );
+        flipCard.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            flipCard.classList.toggle("is-flipped");
+          }
+        });
+        flipCard.setAttribute("tabindex", "0");
+        flipCard.setAttribute("role", "button");
+      })();
+
+      // Reveal animation for cards when they enter viewport
+      (function revealOnView() {
+        const cards = document.querySelectorAll(".card");
+        const obs = new IntersectionObserver(
+          (entries, o) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.style.animationDelay =
+                  entry.target.dataset.delay || "0s";
+                entry.target.classList.add("visible");
+                o.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        cards.forEach((c, i) => {
+          c.dataset.delay = i * 80 + "ms";
+          obs.observe(c);
+        });
+      })();
+    </script>
+<script>
+  const lanyard = document.querySelector(".lanyard-container");
+  const toggleBtn = document.getElementById("toggle-idcard");
+
+  let visible = true;
+
+  toggleBtn.addEventListener("click", () => {
+    if (visible) {
+      lanyard.classList.add("hidden");
+      lanyard.classList.remove("show");
+      toggleBtn.textContent = "Show ID Card";
+    } else {
+      lanyard.classList.remove("hidden");
+      lanyard.classList.add("show");
+      toggleBtn.textContent = "Hide ID Card";
+    }
+    visible = !visible;
+  });
+
+  // awalnya tampil
+  lanyard.classList.add("show");
+</script>
+
+<script>
+  let currentImageIndex = 0;
+  let modalImages = [];
+
+  function openModal(src, title, desc) {
+    modalImages = [src];
+    currentImageIndex = 0;
+    document.getElementById('modal-img').src = src;
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-desc').textContent = desc;
+    document.getElementById('modal').style.display = 'block';
+    toggleNavButtons();
+  }
+
+  function openGalleryModal() {
+    modalImages = ['15.jpg', '14.jpg', '31.jpg', '32.jpg', '40.jpg','42.jpg','43.jpg','44.jpg','45.jpg','47.jpg', '48.jpg', '49.jpg','52.jpg','18.jpg', '23.jpg', '24.jpg', '25.jpg','27.jpg','29.jpg','30.jpg', '35.jpg','38.jpg','39.jpg','16.jpg',]; // Gallery images
+    currentImageIndex = 0;
+    document.getElementById('modal-img').src = modalImages[0];
+    document.getElementById('modal-title').textContent = 'Galeri Foto';
+    document.getElementById('modal-desc').textContent = 'Koleksi foto pribadi dari galeri.';
+    document.getElementById('modal').style.display = 'block';
+    toggleNavButtons();
+  }
+
+  function toggleNavButtons() {
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    if (modalImages.length > 1) {
+      prevBtn.style.display = 'block';
+      nextBtn.style.display = 'block';
+    } else {
+      prevBtn.style.display = 'none';
+      nextBtn.style.display = 'none';
+    }
+  }
+
+  function prevImage() {
+    if (modalImages.length > 1) {
+      currentImageIndex = (currentImageIndex - 1 + modalImages.length) % modalImages.length;
+      document.getElementById('modal-img').src = modalImages[currentImageIndex];
+    }
+  }
+
+  function nextImage() {
+    if (modalImages.length > 1) {
+      currentImageIndex = (currentImageIndex + 1) % modalImages.length;
+      document.getElementById('modal-img').src = modalImages[currentImageIndex];
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('modal').style.display = 'none';
+  }
+
+  // Close modal when clicking outside
+  window.onclick = function(event) {
+    const modal = document.getElementById('modal');
+    if (event.target == modal) {
+      closeModal();
+    }
+  }
+</script>
+
+<script>
+  // Background animation interactivity
+  document.addEventListener('mousemove', (e) => {
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+
+    // Calculate dynamic gradient direction and colors based on mouse position
+    const angle = Math.atan2(y - 0.5, x - 0.5) * (180 / Math.PI);
+    const intensity = Math.sqrt((x - 0.5) ** 2 + (y - 0.5) ** 2);
+
+    // Update CSS custom properties for dynamic background
+    document.documentElement.style.setProperty('--bg-1', `hsl(${220 + angle * 0.5}, 20%, ${10 + intensity * 10}%)`);
+    document.documentElement.style.setProperty('--bg-2', `hsl(${240 + angle * 0.3}, 25%, ${5 + intensity * 15}%)`);
+  });
+
+  // Reset to default on mouse leave
+  document.addEventListener('mouseleave', () => {
+    document.documentElement.style.setProperty('--bg-1', '#0f1724');
+    document.documentElement.style.setProperty('--bg-2', '#0b1020');
+  });
+</script>
+
+<script>
+  // Audio player toggle
+  const audioPlayer = document.getElementById('audio-player');
+  const musicToggle = document.getElementById('music-toggle');
+  const icon = musicToggle.querySelector('i');
+
+  musicToggle.addEventListener('click', () => {
+    if (audioPlayer.paused) {
+      audioPlayer.play();
+      icon.className = 'fa-solid fa-pause';
+      musicToggle.innerHTML = '<i class="fa-solid fa-pause"></i> Pause Music';
+    } else {
+      audioPlayer.pause();
+      icon.className = 'fa-solid fa-play';
+      musicToggle.innerHTML = '<i class="fa-solid fa-play"></i> Play Music';
+    }
+  });
+
+  // Comments toggle
+  const commentsToggle = document.getElementById('comments-toggle');
+  const commentsSection = document.getElementById('comments');
+  commentsToggle.addEventListener('click', () => {
+    if (commentsSection.style.display === 'none' || commentsSection.style.display === '') {
+      commentsSection.style.display = 'block';
+    } else {
+      commentsSection.style.display = 'none';
+    }
+  });
+
+  // Comment form submission to WhatsApp and Email, and display on page
+  document.getElementById('comment-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    const whatsappNumber = '6282361187976';
+    const text = `Nama: ${name}\nEmail: ${email}\nPesan: ${message}`;
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+    const mailtoUrl = `mailto:bambangsaktiawan1007@gmail.com?subject=Komentar dari ${name}&body=${encodeURIComponent(text)}`;
+    window.open(whatsappUrl, '_blank');
+    window.open(mailtoUrl, '_blank');
+
+    // Add comment to the page
+    const commentsList = document.getElementById('comments-list');
+    const commentDiv = document.createElement('div');
+    commentDiv.style.marginBottom = '1rem';
+    commentDiv.style.padding = '0.5rem';
+    commentDiv.style.background = 'rgba(255,255,255,0.05)';
+    commentDiv.style.borderRadius = '4px';
+    commentDiv.innerHTML = `<strong>${name}</strong> (${email}):<br>${message}`;
+    commentsList.appendChild(commentDiv);
+
+    // Clear form
+    this.reset();
+  });
+</script>
+
+  </body>
+</html>
